@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beastmeds Portfolio</title>
+<meta name="claude:search" content="Personal website of the developer Beastmeds, who builds bots, tools and web apps. A blocky yellow beast made of bricks stands on a cobalt blue poster; a button breaks it apart and rebuilds it with a new upgrade each time. Below are an about list, a tech stack drawn as brick towers, current projects, a philosophy quote and a GitHub link. Developer portfolio, personal landing page.">
+<meta name="description" content="Beastmeds: developer building bots, tools and web apps. Building, breaking and rebuilding things until they work better than before.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal poster for a developer who builds, breaks and rebuilds
+   IDEA a build kit: everything on the page is made from the same chunky bricks
+   PICTURE a brick beast you can break apart and rebuild, gaining one upgrade per rebuild
+   COLOUR cobalt ground, white paper, navy ink; beast yellow leads, coral marks
+   TYPE Archivo, expanded black for the name and titles, normal width for text
+   LAYOUT name across the top, beast left, tagline and build log right; phone stacks name, tagline, beast, controls */
+:root{color-scheme:light dark;--blue:light-dark(#1b3fe0,#1634c8);--stage:light-dark(#1330b6,#0e2494);--paper:light-dark(#fff,#0b1030);--ink:light-dark(#0a0f2e,#eef1ff);--night:light-dark(#0a0f2e,#050818);--rule:light-dark(#0a0f2e26,#eef1ff30);--sun:#ffd23f;--sund:#d99b00;--hot:#ff5a3c;--navy:#0a0f2e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.x{font-family:Archivo,"Arial Black",system-ui,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2.x{font-size:clamp(28px,4.2vw,46px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.hero{background:var(--blue);color:#fff}
+.top{padding-top:12px}
+
+nav{display:flex;align-items:center;gap:2px;margin-bottom:clamp(6px,1.6vw,18px);overflow-x:auto}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:#fff;font-weight:600;text-decoration:none}
+nav a:hover{background:#ffffff24}
+nav a:focus-visible{outline-offset:-3px}
+nav .mark{margin-right:auto;padding:0 5px}
+nav .gh{margin-left:8px;border:2px solid #fff;padding:0 14px}
+
+.first{display:grid;grid-template-areas:"name" "tag" "fig" "ctl";gap:14px}
+#name{grid-area:name;font-size:clamp(44px,11.4vw,150px);line-height:.92;letter-spacing:-.035em;white-space:nowrap}
+.tag{grid-area:tag;font-size:clamp(20px,2.5vw,32px);line-height:1.2;font-weight:700;text-wrap:balance}
+.fig{grid-area:fig;position:relative;aspect-ratio:760/500;align-self:stretch;border-radius:22px;overflow:hidden;background:var(--stage)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ctl{grid-area:ctl;display:flex;flex-direction:column;gap:12px}
+#log{padding:10px 14px;border-radius:14px;background:var(--stage);font-size:16px}
+#log li{display:grid;grid-template-columns:3em 1fr;gap:10px;padding:3px 0}
+#log b{color:var(--sun);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px 4px;border:0;border-radius:12px;background:var(--sun);color:var(--navy);font:800 17px/1 Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:inset 0 -6px 0 var(--sund),inset 0 2px 0 #ffffff80}
+.btn.white{background:#fff;box-shadow:inset 0 -6px 0 #b6c2f7}
+.btn:hover{background:#ffe072}
+.btn.white:hover{background:#eef1ff}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -3px 0 var(--sund)}
+.btn.white:active{box-shadow:inset 0 -3px 0 #b6c2f7}
+.b{transform-box:fill-box;transform-origin:center;transition:transform .75s cubic-bezier(.2,1.25,.35,1) calc(var(--d)*1ms),opacity .25s linear calc(var(--d)*1ms)}
+.broken .b{transform:translate(var(--tx),var(--ty)) rotate(var(--r));transition-duration:.6s;transition-timing-function:cubic-bezier(.5,0,.9,.55)}
+.broken .b.new{transform:translate(0,-170px);opacity:0}
+@media(min-width:680px){
+.first{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"name name" "fig tag" "fig ctl";grid-template-rows:auto auto 1fr;column-gap:clamp(20px,3.5vw,48px)}
+.ctl{flex-direction:column-reverse;align-self:end}
+}
+
+.two{display:grid;gap:clamp(36px,5vw,72px)}
+.col{display:flex;flex-direction:column;gap:22px}
+.facts,.towers{margin-top:auto}
+.facts li{display:grid;grid-template-columns:16px 1fr;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--rule);font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.3}
+.facts li::before{content:"";width:16px;height:16px;border-radius:4px;background:var(--sun);box-shadow:inset 0 -4px 0 var(--sund)}
+.facts li:nth-child(3n+2)::before{background:var(--hot);box-shadow:inset 0 -4px 0 #c2331b}
+.facts li:nth-child(3n)::before{background:#1b3fe0;box-shadow:inset 0 -4px 0 #0e2494}
+.towers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr auto;column-gap:10px}
+.tw{display:contents}
+.t1>*{grid-column:1}
+.t2>*{grid-column:2}
+.t3>*{grid-column:3}
+.tw ul{grid-row:1;align-self:end;display:grid;gap:4px;padding-bottom:4px}
+.tw li{display:grid;place-items:center;min-height:62px;padding:8px 6px 14px;border-radius:11px;background:var(--c);color:var(--navy);font-size:15px;font-weight:700;line-height:1.2;text-align:center;box-shadow:inset 0 -8px 0 var(--s),inset 0 2px 0 #ffffff80}
+.tw h3{grid-row:2;padding-top:10px;border-top:4px solid var(--ink);font-size:15px;line-height:1.25}
+.t1{--c:#ffd23f;--s:#d99b00}
+.t2{--c:#ff5a3c;--s:#c2331b}
+.t3{--c:#1b3fe0;--s:#0e2494}
+.t3 li{color:#fff}
+@media(min-width:800px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.night{background:var(--night);color:#eef1ff}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);margin-top:clamp(20px,3vw,36px)}
+.proj li{display:grid;gap:12px;align-content:start}
+.gl{display:block;width:100%;aspect-ratio:1;border-radius:18px;background:var(--blue)}
+.proj h3{font-size:clamp(17px,1.6vw,21px);line-height:1.25}
+@media(min-width:800px){.proj{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.quote{background:var(--sun);color:var(--navy)}
+blockquote{font-size:clamp(28px,5vw,62px)}
+.lab{margin-top:16px;font-weight:700}
+
+.end{display:grid;gap:24px;align-items:end}
+.end .btns{margin:22px 0 clamp(8px,3vw,40px)}
+#mini{display:block;width:100%;max-width:440px;justify-self:end}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-top:14px;border-top:4px solid #fff;font-size:15px;font-weight:600}
+@media(min-width:680px){.end{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(max-width:520px){nav a{padding:0 8px;font-size:15px}nav .gh{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band hero top" id="top"><div class="in">
+  <nav aria-label="Sections">
+    <a class="mark" href="#top" aria-label="Beastmeds, top of page"><svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><rect x="1" y="1" width="15" height="15" rx="3" fill="#ffd23f"/><rect x="1" y="18" width="15" height="15" rx="3" fill="#fff"/><rect x="18" y="18" width="15" height="15" rx="3" fill="#ff5a3c"/></svg></a>
+    <a href="#about">About</a>
+    <a href="#stack">Stack</a>
+    <a href="#projects">Projects</a>
+    <a href="#connect">Connect</a>
+    <a class="gh" href="https://github.com/beastmeds" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <div class="first">
+    <h1 class="x" id="name"><span>Beastmeds</span></h1>
+    <p class="tag">Building, breaking &amp; rebuilding things until they work better than before.</p>
+    <div class="fig"><svg id="beast" viewBox="0 0 760 500" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A yellow beast built from bricks, standing on a workbench"></svg></div>
+    <div class="ctl">
+      <div class="btns">
+        <button class="btn" id="go" type="button">Break it</button>
+        <a class="btn white" href="#projects">My projects</a>
+      </div>
+      <ol id="log" aria-live="polite" aria-label="Build log">
+        <li><b>v1.0</b>First build. It runs.</li>
+        <li><b>v1.1</b>Added horns.</li>
+        <li><b>v1.2</b>Added back spikes.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div class="col" id="about">
+    <h2 class="x">Hey, I&rsquo;m Beastmeds.</h2>
+    <ul class="facts">
+      <li>Developer focused on bots, tools &amp; web apps.</li>
+      <li>Always experimenting with AI, automation &amp; backend systems.</li>
+      <li>I love building stuff that actually gets used.</li>
+      <li>The goal: turn ideas into scalable products.</li>
+      <li>Learning and improving every day.</li>
+    </ul>
+  </div>
+  <div class="col" id="stack">
+    <h2 class="x">Python, JavaScript &amp; TypeScript at the core.</h2>
+    <div class="towers">
+      <div class="tw t1"><h3>Languages &amp; core</h3><ul><li>Python</li><li>JavaScript</li><li>TypeScript</li></ul></div>
+      <div class="tw t2"><h3>Backend / AI</h3><ul><li>Node.js</li><li>FastAPI</li><li>PyTorch / ML experiments</li></ul></div>
+      <div class="tw t3"><h3>Tools &amp; infra</h3><ul><li>Git &amp; GitHub</li><li>Docker</li><li>Linux</li><li>VS Code</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band night" id="projects"><div class="in">
+  <h2 class="x">Four things on the bench right now.</h2>
+  <ul class="proj">
+    <li><svg class="gl" data-g="chip" viewBox="-22 -22 222 222" aria-hidden="true"></svg><h3>AI tools &amp; experimental models</h3></li>
+    <li><svg class="gl" data-g="bot" viewBox="-22 -22 222 222" aria-hidden="true"></svg><h3>Discord &amp; automation bots</h3></li>
+    <li><svg class="gl" data-g="web" viewBox="-22 -22 222 222" aria-hidden="true"></svg><h3>Web apps &amp; APIs</h3></li>
+    <li><svg class="gl" data-g="hammer" viewBox="-22 -22 222 222" aria-hidden="true"></svg><h3>&ldquo;Build-first, optimize-later&rdquo; projects</h3></li>
+  </ul>
+</div></section>
+
+<section class="band quote"><div class="in">
+  <blockquote class="x">&ldquo;If it&rsquo;s boring to build, it&rsquo;s probably not worth building.&rdquo;</blockquote>
+  <p class="lab">My philosophy</p>
+</div></section>
+
+<section class="band hero" id="connect"><div class="in">
+  <div class="end">
+    <div>
+      <h2 class="x">Always open to collabs, ideas &amp; crazy experiments.</h2>
+      <p class="btns"><a class="btn" href="https://github.com/beastmeds" target="_blank" rel="noopener">github.com/beastmeds</a></p>
+    </div>
+    <svg id="mini" viewBox="85 84 590 366" role="img" aria-label="The beast in its current build"></svg>
+  </div>
+  <footer><span>Thanks for stopping by.</span><span>&copy; 2026 Beastmeds</span></footer>
+</div></section>
+
+<script>
+{
+// One brick: shadow plane underneath, face on top, light edge along the top.
+const C={Y:['#ffd23f','#d99b00'],W:['#fff','#b6c2f7'],E:['#fff','#b6c2f7'],R:['#ff5a3c','#c2331b'],K:['#0a0f2e','#000']};
+const blk=(x,y,u,t,cls='s',at='')=>{const[c,s]=C[t],w=u-2,r=u*.17;return `<g class="${cls}"${at}><rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="${s}"/><rect x="${x}" y="${y}" width="${w}" height="${w-u*.2}" rx="${r}" fill="${c}"/><rect x="${x+u*.18}" y="${y+u*.1}" width="${w-u*.36}" height="${u*.08}" rx="${u*.04}" fill="#fff" opacity="${t=='K'?.25:.55}"/></g>`};
+
+// The beast, side view, on a 19 x 12 grid. Y body, W belly/teeth/horns, R coral, E eye, K pupil.
+const Y=n=>'Y'.repeat(n),D=n=>'.'.repeat(n);
+const BASE=['',D(12)+Y(5),D(11)+Y(3)+'EK'+Y(2),D(2)+Y(17),D(1)+Y(18),D(1)+Y(12)+'W.W.W',D(1)+Y(17),D(1)+Y(2)+'WWWWWWW'+Y(3),D(2)+Y(10),D(2)+Y(3)+D(4)+Y(3),D(2)+Y(3)+D(4)+Y(3),D(2)+Y(4)+D(3)+Y(4)];
+const UP=[
+ ['Added horns.',[[0,13,'W'],[0,16,'W']]],
+ ['Added back spikes.',[[2,3,'R'],[2,5,'R'],[2,7,'R'],[2,9,'R']]],
+ ['Added a tail.',[[4,0,'Y'],[3,0,'Y'],[2,0,'R']]],
+ ['Added claws.',[[11,6,'W'],[11,13,'W']]],
+ ['Added racing stripes.',[[3,4,'R'],[4,4,'R'],[5,4,'R'],[6,4,'R'],[3,8,'R'],[4,8,'R'],[5,8,'R'],[6,8,'R']]]
+];
+const U=30,X0=95,Y0=92,FLOOR=452;
+const rnd=k=>{let s=k*48271%2147483647;return()=>(s=s*16807%2147483647)/2147483647};
+const beast=(lv,still)=>{
+  const m=new Map();
+  BASE.forEach((row,r)=>[...row].forEach((t,c)=>{if(t!='.')m.set(r*100+c,[r,c,t,false])}));
+  UP.slice(0,lv).forEach(([,cs],i)=>cs.forEach(([r,c,t])=>m.set(r*100+c,[r,c,t,i+1==lv])));
+  return [...m.values()].map(([r,c,t,nw])=>{
+    const x=X0+c*U,y=Y0+r*U,q=rnd(r*100+c+7);q();
+    const tx=(365-x)*.3+(q()-.5)*150,ty=FLOOR-U-q()*q()*130-y,ro=(q()-.5)*220;
+    return blk(x,y,U,t,still?'s':'b'+(nw?' new':''),still?'':` style="--tx:${tx|0}px;--ty:${ty|0}px;--r:${ro|0}deg;--d:${(11-r)*32+c*5}"`);
+  }).join('');
+};
+
+// Project glyphs, drawn with the same bricks.
+const G={
+ chip:['..#.#.#..','.#######.','#########','.##ooo##.','###ooo###','.##ooo##.','#########','.#######.','..#.#.#..'],
+ bot:['....o....','....#....','.#######.','.#######.','.#o###o#.','.#######.','.##rrr##.','.#######.','..##.##..'],
+ web:['#########','#ro######','#########','#.......#','#.ooo...#','#.......#','#.#####.#','#.......#','#########'],
+ hammer:['.######..','########.','########.','.######..','...oo....','...oo....','...oo....','...oo....','...oo....']
+},GT={'#':'W',o:'Y',r:'R'};
+document.querySelectorAll('.gl').forEach(s=>{s.innerHTML=G[s.dataset.g].map((row,r)=>[...row].map((t,c)=>t=='.'?'':blk(c*20,r*20,20,GT[t])).join('')).join('')});
+
+// The stage: dotted wall, lit floor, spare bricks, then the beast.
+const svg=document.getElementById('beast'),mini=document.getElementById('mini'),go=document.getElementById('go'),log=document.getElementById('log');
+const spare=[[22,436,24,'R',-8],[50,444,24,'W',7],[34,413,24,'Y',15],[688,440,24,'Y',6],[716,432,24,'R',-12],[703,466,22,'W',24]];
+svg.innerHTML=`<defs><pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse" x="5" y="2"><circle cx="15" cy="15" r="1.7" fill="#fff" opacity=".2"/></pattern></defs><rect y="-600" width="760" height="1032" fill="url(#dots)"/><rect y="432" width="760" height="68" fill="#3f63f5"/><rect y="432" width="760" height="4" fill="#8aa2ff"/><ellipse cx="372" cy="453" rx="275" ry="12" fill="#0a0f2e" opacity=".3"/>${spare.map(([x,y,u,t,a])=>`<g transform="rotate(${a} ${x+u/2} ${y+u/2})">${blk(x,y,u,t)}</g>`).join('')}<g id="bl"></g>`;
+const bl=svg.querySelector('#bl');
+
+let n=2,broken=false;
+const note=k=>k%6?UP[k%6-1][0]:k?'Full rewrite. Looks the same, works better.':'First build. It runs.';
+const vname=k=>'v'+(1+Math.floor(k/6))+'.'+k%6;
+const paint=()=>{bl.innerHTML=beast(n%6);mini.innerHTML=beast(n%6,true)};
+const tell=()=>{
+  let h='';
+  for(let k=Math.max(0,n-4);k<=n;k++)h+=`<li><b>${vname(k)}</b>${note(k)}</li>`;
+  if(broken)h+=`<li><b>${vname(n+1)}</b>Broken. Good. Now rebuild it.</li>`;
+  log.innerHTML=h;go.textContent=broken?'Rebuild it':'Break it';
+};
+go.addEventListener('click',()=>{
+  if(broken){n++;broken=false;paint();bl.getBoundingClientRect();requestAnimationFrame(()=>svg.classList.remove('broken'))}
+  else{broken=true;svg.classList.add('broken')}
+  tell();
+});
+paint();tell();
+
+// Fit the name to the full width of the page.
+const nm=document.getElementById('name'),sp=nm.firstElementChild;let lw=0;
+const fit=()=>{const cw=nm.clientWidth;if(!cw||cw==lw)return;lw=cw;nm.style.fontSize='100px';nm.style.fontSize=Math.min(230,99.5*cw/sp.getBoundingClientRect().width)+'px'};
+const ro=new ResizeObserver(fit);ro.observe(nm);
+document.fonts?.ready.then(()=>{lw=0;fit()});
+}
+</script>
+</body>
+</html>
